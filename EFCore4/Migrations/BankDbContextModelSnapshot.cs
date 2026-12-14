@@ -72,6 +72,22 @@ namespace EFCore4.Migrations
                     b.HasKey("Code");
 
                     b.ToTable("Branches");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "CAI-01",
+                            Address = "Tahrir Square, Cairo",
+                            Name = "Cairo Main Branch",
+                            PhoneNumber = "0227941000"
+                        },
+                        new
+                        {
+                            Code = "ALX-01",
+                            Address = "Corniche Road, Alexandria",
+                            Name = "Alexandria Branch",
+                            PhoneNumber = "035821000"
+                        });
                 });
 
             modelBuilder.Entity("EFCore4.Customer", b =>
@@ -178,6 +194,26 @@ namespace EFCore4.Migrations
                         .IsUnique();
 
                     b.ToTable("Managers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BranchCode = "CAI-01",
+                            Email = "hany.mahmoud@bank.com",
+                            FullName = "Hany Mahmoud",
+                            HireDate = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01012345678"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BranchCode = "ALX-01",
+                            Email = "salma.hassan@bank.com",
+                            FullName = "Salma Hassan",
+                            HireDate = new DateTime(2022, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01298765432"
+                        });
                 });
 
             modelBuilder.Entity("EFCore4.Transaction", b =>
@@ -226,7 +262,7 @@ namespace EFCore4.Migrations
                     b.HasOne("EFCore4.Account", "Account")
                         .WithMany("CustomerAccounts")
                         .HasForeignKey("AccountNumber")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("EFCore4.Customer", "Customer")

@@ -69,7 +69,7 @@ namespace EFCore4
                 entity.HasOne(ca => ca.Account)
                       .WithMany(a => a.CustomerAccounts)
                       .HasForeignKey(ca => ca.AccountNumber)
-                      .OnDelete(DeleteBehavior.Cascade);
+                      .OnDelete(DeleteBehavior.Restrict);
             });
             modelBuilder.Entity<Transaction>(entity =>
             {
@@ -82,6 +82,42 @@ namespace EFCore4
                       .HasForeignKey(t => t.AccountNumber)
                       .OnDelete(DeleteBehavior.Restrict);
             });
+            modelBuilder.Entity<Branch>().HasData(
+              new Branch
+              {
+                  Code = "CAI-01",
+                  Name = "Cairo Main Branch",
+                  Address = "Tahrir Square, Cairo",
+                  PhoneNumber = "0227941000"
+              },
+              new Branch
+              {
+                  Code = "ALX-01",
+                  Name = "Alexandria Branch",
+                  Address = "Corniche Road, Alexandria",
+                  PhoneNumber = "035821000"
+              }
+            );
+            modelBuilder.Entity<Manager>().HasData(
+            new Manager
+            {
+                Id = 1,
+                FullName = "Hany Mahmoud",
+                Email = "hany.mahmoud@bank.com",
+                PhoneNumber = "01012345678",
+                HireDate = new DateTime(2021, 5, 10),
+                BranchCode = "CAI-01"
+            },
+            new Manager
+            {
+                Id = 2,
+                FullName = "Salma Hassan",
+                Email = "salma.hassan@bank.com",
+                PhoneNumber = "01298765432",
+                HireDate = new DateTime(2022, 3, 15),
+                BranchCode = "ALX-01"
+            }
+            );
         }
     }
 }
